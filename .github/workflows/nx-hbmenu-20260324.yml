@@ -29,8 +29,8 @@ jobs:
           VERSION=$(grep -m1 '^export APP_VERSION' Makefile | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
           SHORT_HASH=$(git rev-parse --short=7 HEAD)
 
-          echo "TAG_NAME=${VERSION}-${SHORT_HASH}" >> "$GITHUB_ENV"
-          echo "RELEASE_NAME=nx-hbmenu ${VERSION} (${SHORT_HASH})" >> "$GITHUB_ENV"
+          echo "TAG_NAME=v${VERSION}-${SHORT_HASH}" >> "$GITHUB_ENV"
+          echo "RELEASE_NAME=nx-hbmenu v${VERSION} (${SHORT_HASH})" >> "$GITHUB_ENV"
 
       - name: Build nx-hbmenu
         run: |
