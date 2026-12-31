@@ -1,8 +1,7 @@
 export APP_VERSION	:=	3.6.1
 
-ifeq ($(RELEASE),)
-	export APP_VERSION	:=	$(APP_VERSION)-$(shell git describe --dirty --always)
-endif
+export APP_VERSION	:=	$(APP_VERSION)-$(shell git rev-parse --short=7 HEAD)
+
 
 .PHONY: clean all nx pc dist-bin
 
